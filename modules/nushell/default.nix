@@ -39,15 +39,23 @@ in {
           # highlight
         ];
 
-        extraConfig = ''
-          ${(builtins.unsafeDiscardStringContext (builtins.readFile ./config.nu))}
+        extraConfig = mkMerge [
+          ''
+            ${(builtins.unsafeDiscardStringContext (builtins.readFile ./config.nu))}
 
-          ${optionalString cfg.enableContainerIntegration (builtins.unsafeDiscardStringContext (builtins.readFile ./containers.nu))}
+            ${optionalString cfg.enableContainerIntegration (builtins.unsafeDiscardStringContext (builtins.readFile ./containers.nu))}
 
-          ${cfg.extraConfig}
+            ${cfg.extraConfig}
 
-          source ${inputs.nu-scripts}/custom-completions/nix/nix-completions.nu
-        '';
+            source ${inputs.nu-scripts}/custom-completions/nix/nix-completions.nu
+          ''
+
+          # Must sort after fzf's mkAfter snippet: re-registers its legacy `{|spans|}` completer under the `{|place|}` API.
+          (mkIf (config.programs.fzf.enable && config.programs.fzf.enableNushellIntegration) (mkOrder 1600 ''
+            let fzf_completer = $env.config.completions.external.completer
+            $env.config.completions.external.completer = {|place| do $fzf_completer $place.command }
+          ''))
+        ];
 
         extraEnv = ''
           $env.PATH = ($env.PATH | prepend ($env.HOME | path join ".local" "bin"))
