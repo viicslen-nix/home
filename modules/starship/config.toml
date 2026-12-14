@@ -168,10 +168,8 @@ time_format = '󰦖 %H:%M'
 format = '[  $user ](fg:#ffffff bg:c1)'
 show_always = true
 
-# Hosts opt in.
 [hostname]
-disabled = true
-ssh_only = false
+ssh_only = true
 format = '[󰒋 $hostname ](fg:#ffffff bg:c1)'
 
 [character]
