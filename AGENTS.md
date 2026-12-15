@@ -1,6 +1,8 @@
 # AGENTS.md
 
-Rules for agents editing this flake. The reasoning is in `CONTEXT.md`.
+Rules for agents editing this flake. The reasoning is in `docs/context/`,
+which mirrors the repo (`modules/<name>` → `docs/context/modules/<name>.md`;
+the root's is `docs/context/README.md`).
 
 - **Two consumers.** Every module must evaluate both inside NixOS
   (`/etc/nixos`, via `homeModules.programs.<name>`) and on nix-on-droid, which
