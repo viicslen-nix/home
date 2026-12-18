@@ -10,7 +10,7 @@ writeShellApplication {
   # Mirrors the directory settings in starship's config.toml:
   #   truncation_length = 3
   #   fish_style_pwd_dir_length = 1
-  #   substitutions: Development -> dev
+  #   substitutions: Development -> dev, Projects -> dev
   #
   # Smart git-aware behaviour:
   #   - At the root of a normal repo        → show the repo directory name
@@ -27,6 +27,7 @@ writeShellApplication {
     apply_subs() {
       local p="$1"
       p="''${p//Development/dev}"
+      p="''${p//Projects/dev}"
       printf '%s' "$p"
     }
 

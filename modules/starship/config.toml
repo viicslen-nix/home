@@ -81,6 +81,7 @@ disabled = true
 
 [directory.substitutions]
 'Development' = 'dev'
+'Projects' = 'dev'
 
 [custom.smart_dir]
 when = true
